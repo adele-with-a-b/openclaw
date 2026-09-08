@@ -319,7 +319,12 @@ describe("migrateApplyCommand", () => {
     mocks.clackLogMessage.mockReset();
     mocks.promptYesNo.mockReset();
     mocks.backupCreateCommand.mockReset();
-    mocks.backupCreateCommand.mockResolvedValue({ archivePath: "/tmp/openclaw-backup.tgz" });
+    // `skippedSymbolicLinks` is a required field of `BackupCreateResult`, and the
+    // apply flow formats it, so the stub must carry the real empty-list shape.
+    mocks.backupCreateCommand.mockResolvedValue({
+      archivePath: "/tmp/openclaw-backup.tgz",
+      skippedSymbolicLinks: [],
+    });
   });
 
   afterEach(async () => {
